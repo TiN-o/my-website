@@ -328,7 +328,7 @@ main {
 }
 
 .chips li {
-    border: 1px solid var(--accent);
+    border: solid var(--accent);
     border-radius: 15px;
     padding: .15rem .9rem;
     font-size: .85rem
