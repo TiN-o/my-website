@@ -449,6 +449,14 @@ footer .ti {
     justify-items: center
 }
 
+.back-to-top {
+    border: solid white;
+    text-decoration: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 40%;
+}
+
 .foot-logo {
     height: 3.5rem;
     width: auto;
