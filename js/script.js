@@ -126,4 +126,16 @@
     location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(d.get("subject"))}&body=${encodeURIComponent(body)}`;
     status.textContent = "Opening your email app...";
   });
+
+    // fade-up on scroll
+  const targets = document.querySelectorAll('.head, .card, .intro');
+  targets.forEach((el) => {
+    el.classList.add('reveal');
+    const n = [...el.parentElement.children].indexOf(el);
+    el.style.setProperty('--d', n * 0.12 + 's');
+  });
+  const io = new IntersectionObserver((entries, obs) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  targets.forEach((el) => io.observe(el));
 })();

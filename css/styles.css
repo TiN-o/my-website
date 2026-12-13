@@ -487,3 +487,14 @@ footer .ti {
         scroll-behavior: auto !important
     }
 }
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+    transition-delay: var(--d, 0s);
+}
+.js .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
