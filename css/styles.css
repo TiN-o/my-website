@@ -442,20 +442,11 @@ footer .ti {
 
 .foot {
     width: min(100%, 1100px);
-    margin: 0 auto;
+    margin: 0 2rem;
     display: grid;
-    gap: .5rem;
+    gap: 1.5rem;
     text-align: center;
-    justify-items: center;
-    border: solid #fff;
-}
-
-.back-to-top {
-    border: solid white;
-    text-decoration: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 40%;
+    justify-items: center
 }
 
 .foot-logo {
