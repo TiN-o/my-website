@@ -444,7 +444,7 @@ footer .ti {
     width: min(100%, 1100px);
     margin: 0 auto;
     display: grid;
-    gap: 1.5rem;
+    gap: 1rem;
     text-align: center;
     justify-items: center;
     border: solid #fff;
