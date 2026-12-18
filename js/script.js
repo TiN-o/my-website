@@ -3,7 +3,7 @@
   const FORM_ENDPOINT = ""; // paste a Formspree URL (https://formspree.io/f/xxxx) to send messages directly
   const skills = [
     {
-      image: "assets/images/industrial-automation.webp",
+      image: "assets/images/industrial-automation.png",
       title: "Relay Logic Simulation",
       alt: "Relay logic simulation diagram",
     },
