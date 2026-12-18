@@ -1,3 +1,8 @@
+/* ==========================================================
+   VARIABLES
+   Dark theme is the default. The light theme overrides
+   only the values that change.
+   ========================================================== */
 :root {
     --bg: #000;
     --card: rgba(255, 255, 255, .06);
@@ -6,8 +11,8 @@
     --accent: #ffe600;
     --accent-text: #ffe600;
     --border: rgba(255, 255, 255, .28);
-    --h: 5rem;
-    --r: 12px
+    --h: 5rem;          /* header height */
+    --r: 12px;          /* card corner radius */
 }
 
 html[data-theme=light] {
@@ -16,18 +21,23 @@ html[data-theme=light] {
     --text: #111;
     --muted: rgba(0, 0, 0, .75);
     --accent-text: #7a5c00;
-    --border: rgba(0, 0, 0, .28)
+    --border: rgba(0, 0, 0, .28);
 }
 
+
+/* ==========================================================
+   BASE
+   Reset and defaults for the whole page.
+   ========================================================== */
 * {
     box-sizing: border-box;
     margin: 0;
-    padding: 0
+    padding: 0;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: var(--h)
+    scroll-padding-top: var(--h);   /* keeps headings clear of the fixed header */
 }
 
 body {
@@ -36,33 +46,36 @@ body {
     line-height: 1.6;
     background: var(--bg);
     color: var(--text);
-    transition: background .3s, color .3s
+    transition: background .3s, color .3s;
 }
 
 img {
     max-width: 100%;
     height: auto;
-    display: block
+    display: block;
 }
 
 a {
-    color: inherit
+    color: inherit;
 }
 
 ul {
-    list-style: none
+    list-style: none;
 }
 
+/* Visible outline for keyboard users */
 :focus-visible {
     outline: 3px solid #7db3ff;
-    outline-offset: 3px
+    outline-offset: 3px;
 }
 
+/* Tabler icons */
 .ti {
     font-size: 24px;
-    color: var(--accent-text)
+    color: var(--accent-text);
 }
 
+/* "Skip to content" link, only visible when focused with the keyboard */
 .skip {
     position: absolute;
     left: -999px;
@@ -70,136 +83,33 @@ ul {
     background: #ffe600;
     color: #000;
     padding: .5rem 1rem;
-    z-index: 200
+    z-index: 200;
 }
 
 .skip:focus {
-    left: 0
+    left: 0;
 }
 
+
+/* ==========================================================
+   UTILITIES
+   ========================================================== */
 .muted {
-    color: var(--muted)
+    color: var(--muted);
 }
 
 .accent,
 .sub {
-    color: var(--accent-text)
+    color: var(--accent-text);
 }
 
-/* header (always dark) */
-.site-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--h);
-    background: #000;
-    color: #fff;
-    border-bottom: 1px solid rgba(255, 255, 255, .2);
-    z-index: 100
-}
 
-.site-header .ti {
-    color: #ffe600
-}
-
-.navigation {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 clamp(1rem, 5vw, 4.5rem)
-}
-
-.logo img {
-    height: 3.5rem;
-    width: auto
-}
-
-.nav-actions {
-    display: flex;
-    gap: .5rem
-}
-
-.icon-btn {
-    background: none;
-    border: 1px solid rgba(255, 255, 255, .5);
-    border-radius: 6px;
-    padding: 5px;
-    cursor: pointer;
-    line-height: 0
-}
-
-.nav-links {
-    display: none;
-    position: absolute;
-    top: var(--h);
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    background: #000;
-    border-top: 1px solid rgba(255, 255, 255, .2);
-    padding: .5rem 1rem 1rem
-}
-
-.nav-links.open {
-    display: flex
-}
-
-.nav-link {
-    display: block;
-    padding: .75rem 0;
-    text-decoration: none;
-    color: rgba(255, 255, 255, .75);
-    position: relative
-}
-
-.nav-link.active {
-    color: #fff
-}
-
-@media(min-width:768px) {
-    .menu-btn {
-        display: none
-    }
-
-    .nav-links {
-        display: flex;
-        position: static;
-        flex-direction: row;
-        gap: 2.5rem;
-        border: 0;
-        padding: 0;
-        background: none;
-        margin-left: auto;
-        margin-right: 1.5rem
-    }
-
-    .nav-link {
-        padding: .25rem 0
-    }
-
-    .nav-link::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        height: 3px;
-        width: 0;
-        background: #fff;
-        border-radius: 20px;
-        transition: width .3s
-    }
-
-    .nav-link:hover::after,
-    .nav-link.active::after {
-        width: 100%
-    }
-}
-
-/* layout */
+/* ==========================================================
+   LAYOUT
+   Sections, section headings and the two-column grid.
+   ========================================================== */
 main {
-    padding-top: var(--h)
+    padding-top: var(--h);          /* space for the fixed header */
 }
 
 .section {
@@ -209,41 +119,57 @@ main {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2rem
+    gap: 2rem;
 }
 
 .wrap {
-    width: min(100%, 1100px)
+    width: min(100%, 1100px);
 }
 
+/* Section heading block (title and subtitle) */
 .head {
-    text-align: center
+    text-align: center;
 }
 
 .head h2 {
     font-size: clamp(1.5rem, 4vw, 2.5rem);
-    font-weight: 600
+    font-weight: 600;
 }
 
+/* One column on phones, two columns from 768px up */
 .grid {
     display: grid;
     gap: 1rem;
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
 }
 
-@media(min-width:768px) {
+@media (min-width: 768px) {
     .grid {
-        grid-template-columns: 1fr 1fr
+        grid-template-columns: 1fr 1fr;
     }
 }
 
+
+/* ==========================================================
+   SHARED COMPONENTS
+   Used in several sections: cards, buttons and chips.
+   ========================================================== */
+
+/* Cards */
 .card {
     border: 1px solid var(--border);
     border-radius: var(--r);
     padding: 1.25rem;
-    background: var(--card)
+    background: var(--card);
 }
 
+.card h3 {
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: .75rem;
+}
+
+/* Buttons */
 .btn {
     display: inline-block;
     min-width: 8rem;
@@ -256,21 +182,163 @@ main {
     text-decoration: none;
     font: inherit;
     cursor: pointer;
-    transition: background .2s, color .2s
+    transition: background .2s, color .2s;
 }
 
 .btn:hover {
     background: var(--accent);
-    color: #000
+    color: #000;
 }
 
 .btn:hover .ti {
-    color: #000
+    color: #000;
 }
 
-/* about */
+/* Chips (small tags, for example the skill list) */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.chips li {
+    border: solid var(--accent);
+    border-radius: 15px;
+    padding: .15rem .9rem;
+    font-size: .85rem;
+}
+
+/* Space between a card's paragraph and its chips */
+.card > p + .chips {
+    margin-top: 1.25rem;
+}
+
+
+/* ==========================================================
+   HEADER AND NAVIGATION
+   The header stays dark in both themes.
+   ========================================================== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--h);
+    background: #000;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, .2);
+    z-index: 100;
+}
+
+.site-header .ti {
+    color: #ffe600;
+}
+
+.navigation {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(1rem, 5vw, 4.5rem);
+}
+
+.logo img {
+    height: 3.5rem;
+    width: auto;
+}
+
+/* Theme toggle and menu button */
+.nav-actions {
+    display: flex;
+    gap: .5rem;
+}
+
+.icon-btn {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 6px;
+    padding: 5px;
+    cursor: pointer;
+    line-height: 0;
+}
+
+/* Mobile menu: hidden until the menu button adds the "open" class */
+.nav-links {
+    display: none;
+    position: absolute;
+    top: var(--h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: #000;
+    border-top: 1px solid rgba(255, 255, 255, .2);
+    padding: .5rem 1rem 1rem;
+}
+
+.nav-links.open {
+    display: flex;
+}
+
+.nav-link {
+    display: block;
+    padding: .75rem 0;
+    text-decoration: none;
+    color: rgba(255, 255, 255, .75);
+    position: relative;
+}
+
+.nav-link.active {
+    color: #fff;
+}
+
+/* Desktop: links sit in a row and the menu button is hidden */
+@media (min-width: 768px) {
+    .menu-btn {
+        display: none;
+    }
+
+    .nav-links {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        gap: 2.5rem;
+        border: 0;
+        padding: 0;
+        background: none;
+        margin-left: auto;
+        margin-right: 1.5rem;
+    }
+
+    .nav-link {
+        padding: .25rem 0;
+    }
+
+    /* Underline that grows on hover and for the current section */
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 0;
+        background: #fff;
+        border-radius: 20px;
+        transition: width .3s;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================================
+   ABOUT
+   Profile photo, name, role and the two buttons.
+   ========================================================== */
 .about {
-    text-align: center
+    text-align: center;
 }
 
 .profile-image {
@@ -279,26 +347,27 @@ main {
     object-fit: cover;
     border-radius: 40%;
     border: 3px solid var(--text);
-    animation: bounce 2s ease-in-out infinite
+    animation: bounce 2s ease-in-out infinite;
 }
 
 @keyframes bounce {
     50% {
-        transform: translateY(-5px)
+        transform: translateY(-5px);
     }
 }
 
+/* Name is drawn as an outline */
 .intro h1 {
     font-size: clamp(2rem, 7vw, 3.5rem);
     font-weight: 600;
     line-height: 1.2;
     color: transparent;
-    -webkit-text-stroke: 1.5px var(--text)
+    -webkit-text-stroke: 1.5px var(--text);
 }
 
 .role {
     font-size: clamp(1.1rem, 3vw, 1.5rem);
-    font-weight: 400
+    font-weight: 400;
 }
 
 .actions {
@@ -306,87 +375,78 @@ main {
     gap: 1rem;
     justify-content: center;
     flex-wrap: wrap;
-    margin-top: 1.5rem
+    margin-top: 1.5rem;
 }
 
-@media(min-width:768px) {
+/* Desktop: photo and text sit side by side */
+@media (min-width: 768px) {
     .about {
         flex-direction: row;
-        gap: 4rem
+        gap: 4rem;
     }
 }
 
-/* skills */
-.card>p+.chips {
-    margin-top: 1.25rem
-}
 
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .6rem
-}
-
-.chips li {
-    border: solid var(--accent);
-    border-radius: 15px;
-    padding: .15rem .9rem;
-    font-size: .85rem
-}
-
+/* ==========================================================
+   SKILLS
+   Text card with chips, and the image slider.
+   ========================================================== */
 .slide img {
     width: 100%;
     aspect-ratio: 16/9;
     object-fit: contain;
     border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--card)
+    background: var(--card);
 }
 
 .slide figcaption {
     text-align: center;
     color: var(--accent-text);
     font-weight: 600;
-    margin: .5rem 0
+    margin: .5rem 0;
 }
 
+/* Previous / next buttons and the counter */
 .slider-controls {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1rem
+    gap: 1rem;
 }
 
 .slider-controls .btn {
     min-width: 0;
     padding: .2rem .7rem;
-    line-height: 1
+    line-height: 1;
 }
 
-/* projects */
+
+/* ==========================================================
+   PROJECTS
+   Add project-only rules here, below the shared card rules.
+   ========================================================== */
 .project img {
     width: 100%;
     aspect-ratio: 16/9;
     object-fit: cover;
     border-radius: 6px;
-    margin-bottom: .75rem
+    margin-bottom: .75rem;
 }
 
-/* contact */
-.card h3 {
-    font-size: 1.4rem;
-    text-align: center;
-    margin-bottom: .75rem
-}
 
+/* ==========================================================
+   CONTACT
+   Message form and contact information.
+   ========================================================== */
 .form {
     display: flex;
     flex-direction: column;
-    gap: .4rem
+    gap: .4rem;
 }
 
 .form label {
-    font-weight: 600
+    font-weight: 600;
 }
 
 .form input,
@@ -397,19 +457,20 @@ main {
     background: var(--card);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 6px
+    border-radius: 6px;
 }
 
 .form textarea {
     resize: vertical;
-    min-height: 8rem
+    min-height: 8rem;
 }
 
 .form .btn {
     align-self: center;
-    margin-top: .75rem
+    margin-top: .75rem;
 }
 
+/* Phone, email and location blocks */
 .info {
     background: var(--card);
     border-radius: 6px;
@@ -417,84 +478,102 @@ main {
     margin-bottom: .75rem;
     display: flex;
     flex-direction: column;
-    word-break: break-word
+    word-break: break-word;
 }
 
 .info a {
-    text-decoration: none
+    text-decoration: none;
 }
 
 .info a:hover {
-    text-decoration: underline
+    text-decoration: underline;
 }
 
-/* footer (always dark) */
+
+/* ==========================================================
+   FOOTER
+   The footer stays dark in both themes.
+   ========================================================== */
 footer {
     background: #000;
     color: #fff;
     border-top: 1px solid rgba(255, 255, 255, .3);
-    padding: 2rem 1rem
+    padding: 2rem 1rem;
 }
 
 footer .ti {
-    color: #ffe600
+    color: #ffe600;
 }
 
+/* Stacked on phones, three columns from 768px up */
 .foot {
     width: min(100%, 1100px);
     margin: 0 auto;
     display: grid;
     gap: 1.5rem;
     text-align: center;
-    justify-items: center
+    justify-items: center;
 }
 
 .foot-logo {
     height: 3.5rem;
     width: auto;
-    margin: 0 auto .5rem
+    margin: 0 auto .5rem;
 }
 
 .foot-links a {
     text-decoration: none;
-    color: rgba(255, 255, 255, .8)
+    color: rgba(255, 255, 255, .8);
 }
 
 .foot-links a:hover {
-    color: #fff
+    color: #fff;
 }
 
 .social {
     display: flex;
     gap: 1rem;
-    justify-content: center
+    justify-content: center;
 }
 
 .social a:hover .ti {
-    color: #7db3ff
+    color: #7db3ff;
 }
 
-@media(min-width:768px) {
+@media (min-width: 768px) {
     .foot {
-        grid-template-columns: repeat(3, 1fr)
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
-@media(prefers-reduced-motion:reduce) {
-    * {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important
-    }
-}
 
+/* ==========================================================
+   SCROLL EFFECTS
+   Elements fade up when they scroll into view. The "js" class
+   is set on <html> by the script in the head, so nothing is
+   hidden if JavaScript fails.
+   ========================================================== */
 .js .reveal {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity .6s ease, transform .6s ease;
     transition-delay: var(--d, 0s);
 }
+
 .js .reveal.visible {
     opacity: 1;
     transform: none;
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+   Turns off animation for visitors who ask for less motion.
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
