@@ -11,8 +11,10 @@
     --accent: #ffe600;
     --accent-text: #ffe600;
     --border: rgba(255, 255, 255, .28);
-    --h: 5rem;          /* header height */
-    --r: 12px;          /* card corner radius */
+    --h: 5rem;
+    /* header height */
+    --r: 12px;
+    /* card corner radius */
 }
 
 html[data-theme=light] {
@@ -37,7 +39,8 @@ html[data-theme=light] {
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: var(--h);   /* keeps headings clear of the fixed header */
+    scroll-padding-top: var(--h);
+    /* keeps headings clear of the fixed header */
 }
 
 body {
@@ -109,7 +112,8 @@ ul {
    Sections, section headings and the two-column grid.
    ========================================================== */
 main {
-    padding-top: var(--h);          /* space for the fixed header */
+    padding-top: var(--h);
+    /* space for the fixed header */
 }
 
 .section {
@@ -209,7 +213,7 @@ main {
 }
 
 /* Space between a card's paragraph and its chips */
-.card > p + .chips {
+.card>p+.chips {
     margin-top: 1.25rem;
 }
 
@@ -291,6 +295,36 @@ main {
     color: #fff;
 }
 
+/* Frosted-glass overlay behind the open mobile menu */
+body::before {
+    content: "";
+    position: fixed;
+    inset: var(--h) 0 0 0;
+    /* covers the page below the header */
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, .18),
+            rgba(255, 255, 255, .04) 40%,
+            rgba(255, 255, 255, .12));
+    /* soft mirror-like sheen */
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s;
+    z-index: 90;
+    /* above the page, below the header (100) */
+}
+
+body.menu-open::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.menu-open {
+    overflow: hidden;
+    /* stops the page scrolling behind the glass */
+}
+
 /* Desktop: links sit in a row and the menu button is hidden */
 @media (min-width: 768px) {
     .menu-btn {
@@ -329,6 +363,10 @@ main {
     .nav-link:hover::after,
     .nav-link.active::after {
         width: 100%;
+    }
+
+    body::before {
+        display: none;
     }
 }
 
@@ -467,7 +505,7 @@ main {
 }
 
 /* Space between a card's paragraph and its chips */
-.card > p + .chips {
+.card>p+.chips {
     margin-top: 1.25rem;
 }
 

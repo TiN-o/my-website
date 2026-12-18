@@ -55,6 +55,7 @@
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menuBtn.firstElementChild.className =
       "ti " + (open ? "ti-x" : "ti-menu-deep");
+    document.body.classList.toggle("menu-open", open);
   };
   menuBtn.addEventListener("click", () =>
     setMenu(!links.classList.contains("open")),
@@ -64,6 +65,10 @@
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") setMenu(false);
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".site-header")) setMenu(false);
+    });
   });
 
   // highlight the nav link of the section in view
@@ -127,22 +132,31 @@
     status.textContent = "Opening your email app...";
   });
 
-    // fade-up on scroll
-  const targets = document.querySelectorAll('.head, .card, .intro');
+  // fade-up on scroll
+  const targets = document.querySelectorAll(".head, .card, .intro");
   targets.forEach((el) => {
-    el.classList.add('reveal');
+    el.classList.add("reveal");
     const n = [...el.parentElement.children].indexOf(el);
-    el.style.setProperty('--d', n * 0.12 + 's');
+    el.style.setProperty("--d", n * 0.12 + "s");
   });
-  const io = new IntersectionObserver((entries, obs) => entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-  }), { threshold: 0.15 });
+  const io = new IntersectionObserver(
+    (entries, obs) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          obs.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.15 },
+  );
   targets.forEach((el) => io.observe(el));
 
-    // temporarily disabled links
-  document.querySelectorAll('a.btn[href*="resume"], .card-links .btn').forEach((a) => {
-    a.setAttribute('aria-disabled', 'true');
-    a.tabIndex = -1;
-    a.addEventListener('click', (e) => e.preventDefault());
-  });
+  // temporarily disabled links
+  document
+    .querySelectorAll('a.btn[href*="resume"], .card-links .btn')
+    .forEach((a) => {
+      a.setAttribute("aria-disabled", "true");
+      a.tabIndex = -1;
+      a.addEventListener("click", (e) => e.preventDefault());
+    });
 })();
