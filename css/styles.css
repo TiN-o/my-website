@@ -441,6 +441,18 @@ main {
     margin-top: .75rem;
 }
 
+.card-links .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.card-links .ti {
+    font-size: 20px;
+    line-height: 1;
+}
+
 
 /* ==========================================================
    CONTACT
