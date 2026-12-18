@@ -434,6 +434,13 @@ main {
     margin-bottom: .75rem;
 }
 
+.card-links {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin-top: .75rem;
+}
+
 
 /* ==========================================================
    CONTACT
