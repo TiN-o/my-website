@@ -1,14 +1,18 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
   <head>
+    <!-- Basic page settings (text encoding and phone screen fit) -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Search engine information: the title and description can appear in Google results -->
     <title>Ayitey Martin | Electrical Engineer</title>
     <meta
       name="description"
       content="Portfolio of Ayitey Martin, an electrical engineering student in Ghana working on industrial automation, PLC programming, control systems and web development."
     />
+    <!-- Official address of this page -->
     <link rel="canonical" href="https://ayitey-martin.vercel.app/" />
+    <!-- Link preview for WhatsApp, LinkedIn and Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Ayitey Martin | Electrical Engineer" />
     <meta
@@ -20,9 +24,12 @@
       property="og:image"
       content="https://ayitey-martin.vercel.app/assets/images/portfolio-profile.webp"
     />
+    <!-- Link preview for X (Twitter) -->
     <meta name="twitter:card" content="summary" />
     <!-- Google Search Console: paste your google-site-verification meta tag here -->
+    <!-- Browser tab icon -->
     <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+    <!-- Runs before the page draws: marks JavaScript as available and applies the saved theme (prevents a dark/light flash) -->
     <script>
       document.documentElement.classList.add("js");
       try {
@@ -30,6 +37,7 @@
         if (t) document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
+    <!-- Stylesheets: Tabler icons, Google font (Poppins), then your own styles -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"
@@ -41,6 +49,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <!-- Structured data: tells search engines who this site is about -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -63,9 +72,12 @@
     </script>
   </head>
   <body>
+    <!-- Accessibility: lets keyboard users jump past the header -->
     <a class="skip" href="#about">Skip to content</a>
+    <!-- ===== HEADER AND NAVIGATION (always dark) ===== -->
     <header class="site-header">
       <nav class="navigation" aria-label="Main">
+        <!-- Logo -->
         <a class="logo" href="#about"
           ><img
             src="assets/images/new-logo.webp"
@@ -73,12 +85,14 @@
             width="150"
             height="56"
         /></a>
+        <!-- Navigation links (the script highlights the section in view) -->
         <ul class="nav-links" id="nav-links">
           <li><a class="nav-link active" href="#about">About</a></li>
           <li><a class="nav-link" href="#skills">Skills</a></li>
           <li><a class="nav-link" href="#projects">Projects</a></li>
           <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
+        <!-- Theme toggle and mobile menu buttons -->
         <div class="nav-actions">
           <button
             class="icon-btn"
@@ -101,7 +115,9 @@
         </div>
       </nav>
     </header>
+    <!-- ===== MAIN CONTENT ===== -->
     <main>
+      <!-- ABOUT: photo, name, role and the Contact / resume buttons -->
       <section class="section about" id="about">
         <img
           class="profile-image"
@@ -129,12 +145,14 @@
         </div>
       </section>
 
+      <!-- SKILLS: description with tags, and the image slider -->
       <section class="section" id="skills">
         <div class="head">
           <h2>Skills</h2>
           <p class="sub">Engineering the world...</p>
         </div>
         <div class="wrap grid">
+          <!-- Skills description and tags -->
           <div class="card">
             <p>
               Electrical Engineering student with hands-on experience in
@@ -157,6 +175,7 @@
               <li>SolidWorks Software</li>
             </ul>
           </div>
+          <!-- Skills slider (the images are listed in js/script.js) -->
           <div class="card">
             <figure class="slide">
               <img
@@ -193,12 +212,14 @@
         </div>
       </section>
 
+      <!-- PROJECTS: to add a project, copy one card and change its image, text and link -->
       <section class="section" id="projects">
         <div class="head">
           <h2>Projects</h2>
           <p class="sub">Transforming the world through project building...</p>
         </div>
         <div class="wrap grid">
+          <!-- Project: automatic water tank filling -->
           <article class="card project">
             <img
               src="assets/images/plc-project.webp"
@@ -212,6 +233,7 @@
               7. A modern way of controlling the amount of water in a reservoir.
             </p>
           </article>
+          <!-- Project: fast food restaurant website -->
           <article class="card project">
             <img
               src="assets/images/website-project.webp"
@@ -235,12 +257,14 @@
         </div>
       </section>
 
+      <!-- CONTACT: message form and contact information -->
       <section class="section" id="contact">
         <div class="head">
           <h2>Contact</h2>
           <p class="sub">Connecting with like-mindedness...</p>
         </div>
         <div class="wrap grid">
+          <!-- Contact form (see FORM_ENDPOINT in js/script.js) -->
           <div class="card">
             <h3>Get in touch</h3>
             <form id="contact-form" class="form">
@@ -295,13 +319,14 @@
               <p class="muted">Messages are responded within 24 hours.</p>
             </form>
           </div>
+          <!-- Contact information -->
           <div class="card">
             <h3>Contact information</h3>
             <div class="info">
               <h4><i class="ti ti-phone" aria-hidden="true"></i> Phone</h4>
               <a href="tel:+233559220768">+233 55 922 0768</a
-              ><a href="tel:+233206508173">+233 20 650 8173</a>
-            </div>
+              </div>
+              ><a href="tel:+233206508173">+233 50 961 5398</a>
             <div class="info">
               <h4><i class="ti ti-mail" aria-hidden="true"></i> Email</h4>
               <a href="mailto:ayiteydjan19@gmail.com">ayiteydjan19@gmail.com</a>
@@ -321,9 +346,11 @@
         </div>
       </section>
     </main>
+    <!-- ===== FOOTER (always dark) ===== -->
     <footer>
       <div class="foot">
         <div>
+          <!-- Quick links -->
           <h4>Quick links</h4>
           <ul class="foot-links">
             <li><a href="#about">About</a></li>
@@ -333,6 +360,7 @@
           </ul>
         </div>
         <div>
+          <!-- Logo and copyright (the year is filled in by the script) -->
           <img
             class="foot-logo"
             src="assets/images/new-logo.webp"
@@ -347,6 +375,7 @@
           </p>
         </div>
         <div>
+          <!-- Social media links -->
           <h4>Social media</h4>
           <ul class="social">
             <li>
@@ -371,6 +400,7 @@
         </div>
       </div>
     </footer>
+    <!-- JavaScript: theme toggle, menu, slider, scroll effects and form -->
     <script src="js/script.js" defer></script>
   </body>
 </html>
