@@ -1,5 +1,5 @@
 (() => {
-  const EMAIL = "ayiteydjan19@gmail.com"; // receives messages when FORM_ENDPOINT is empty (opens the visitor's email app)
+  const EMAIL = "ayiteymartin27@gmail.com"; // receives messages when FORM_ENDPOINT is empty (opens the visitor's email app)
   const FORM_ENDPOINT = ""; // paste a Formspree URL (https://formspree.io/f/xxxx) to send messages directly
   const skills = [
     {
