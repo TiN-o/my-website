@@ -453,6 +453,24 @@ main {
     line-height: 1;
 }
 
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.chips li {
+    border: solid var(--accent);
+    border-radius: 15px;
+    padding: .15rem .9rem;
+    font-size: .85rem;
+}
+
+/* Space between a card's paragraph and its chips */
+.card > p + .chips {
+    margin-top: 1.25rem;
+}
+
 
 /* ==========================================================
    CONTACT
