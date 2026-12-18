@@ -138,4 +138,11 @@
     if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
   }), { threshold: 0.15 });
   targets.forEach((el) => io.observe(el));
+
+    // temporarily disabled links
+  document.querySelectorAll('a.btn[href*="resume"], .card-links .btn').forEach((a) => {
+    a.setAttribute('aria-disabled', 'true');
+    a.tabIndex = -1;
+    a.addEventListener('click', (e) => e.preventDefault());
+  });
 })();

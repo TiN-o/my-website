@@ -614,3 +614,13 @@ footer .ti {
         scroll-behavior: auto !important;
     }
 }
+
+/* ==========================================================
+   TEMPORARY: disabled links
+   Delete this whole section to turn them back on.
+   ========================================================== */
+a.btn[href*="resume"],
+.card-links .btn {
+    opacity: .45;
+    pointer-events: none;
+}
