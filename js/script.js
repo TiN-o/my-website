@@ -51,11 +51,11 @@
     links = $("#nav-links");
   const setMenu = (open) => {
     links.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
     menuBtn.setAttribute("aria-expanded", open);
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menuBtn.firstElementChild.className =
       "ti " + (open ? "ti-x" : "ti-menu-deep");
-    document.body.classList.toggle("menu-open", open);
   };
   menuBtn.addEventListener("click", () =>
     setMenu(!links.classList.contains("open")),
@@ -65,10 +65,9 @@
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") setMenu(false);
-
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".site-header")) setMenu(false);
-    });
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".site-header")) setMenu(false);
   });
 
   // highlight the nav link of the section in view

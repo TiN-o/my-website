@@ -300,19 +300,25 @@ body::before {
     content: "";
     position: fixed;
     inset: var(--h) 0 0 0;
-    /* covers the page below the header */
     background: linear-gradient(135deg,
             rgba(255, 255, 255, .18),
             rgba(255, 255, 255, .04) 40%,
             rgba(255, 255, 255, .12));
-    /* soft mirror-like sheen */
     -webkit-backdrop-filter: blur(10px) saturate(140%);
     backdrop-filter: blur(10px) saturate(140%);
     opacity: 0;
     visibility: hidden;
     transition: opacity .3s ease, visibility .3s;
     z-index: 90;
-    /* above the page, below the header (100) */
+}
+
+body.menu-open::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.menu-open {
+    overflow: hidden;
 }
 
 body.menu-open::before {
