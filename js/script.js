@@ -1,7 +1,7 @@
 (() => {
   const EMAIL = "ayiteydjan19@gmail.com"; // receives messages when FORM_ENDPOINT is empty (opens the visitor's email app)
   const FORM_ENDPOINT = "https://formspree.io/f/mrpkyzyj"; 
-  [
+  const skills =[
     {
       image: "assets/images/industrial-automation.png",
       title: "Relay Logic Simulation",
