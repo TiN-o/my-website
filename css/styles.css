@@ -700,8 +700,7 @@ footer .ti {
    TEMPORARY: disabled links
    Delete this whole section to turn them back on.
    ========================================================== */
-a.btn[href*="resume"],
-.card-links .btn {
+a.btn[href*="resume"] {
     opacity: .45;
     pointer-events: none;
 }

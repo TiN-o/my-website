@@ -156,7 +156,7 @@
 
   // temporarily disabled links
   document
-    .querySelectorAll('a.btn[href*="resume"], .card-links .btn')
+    .querySelectorAll('a.btn[href*="resume"]')
     .forEach((a) => {
       a.setAttribute("aria-disabled", "true");
       a.tabIndex = -1;
