@@ -552,6 +552,12 @@ body.menu-open {
     margin-top: 1.25rem;
 }
 
+/* Disabled button */
+.btn.is-disabled {
+    opacity: .45;
+    pointer-events: none;
+}
+
 
 /* ==========================================================
    CONTACT
