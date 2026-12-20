@@ -144,6 +144,10 @@
         if (e.isIntersecting) {
           e.target.classList.add("visible");
           obs.unobserve(e.target);
+          setTimeout(
+            () => e.target.classList.remove("reveal", "visible"),
+            1200,
+          );
         }
       }),
     { threshold: 0.15 },
